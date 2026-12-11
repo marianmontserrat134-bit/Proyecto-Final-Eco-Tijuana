@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Eco Tijuana: encuentra opciones para reciclar en Tijuana.">
+  <title>Eco Tijuana | Recicla cerca de ti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="navbarContainer"></div>
+  <main class="site-main">
+    <section id="section-inicio" class="page-section active-section">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> UNA CIUDAD MÁS CONSCIENTE COMIENZA CONTIGO</span>
+          <h1>Pequeñas acciones.<br><em>Un gran cambio</em> para Tijuana.</h1>
+          <p>Encuentra dónde reciclar, solicita recolección a domicilio y aprende a darle una nueva oportunidad a tus residuos.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-go="recoleccion">Solicitar recolección <span>→</span></button>
+            <button class="btn btn-light" data-go="ubicaciones">Explorar ubicaciones</button>
+          </div>
+          <div class="hero-note"><span class="mini-avatar">✳</span><span>Un espacio para conectar a Tijuana con el reciclaje.</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-image-wrap"><img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1000&q=85" alt="Persona separando materiales reciclables"></div>
+          <div class="floating-note note-top"><span class="note-icon">♻</span><span><strong>Reciclar es más fácil</strong><small>Encuentra una opción para ti</small></span></div>
+          <div class="floating-note note-bottom"><span class="leaf-icon">✿</span><span><strong>Hazlo parte de tu rutina</strong><small>Cada material cuenta</small></span></div>
+          <div class="art-orbit"></div>
+        </div>
+      </div>
+
+      <div class="welcome-strip">
+        <div><span class="eyebrow">¿CÓMO QUIERES RECICLAR?</span><h2>Elige la opción que mejor se adapte a ti.</h2></div>
+        <p>Dos maneras de entregar tus materiales y un espacio para aprender a separarlos correctamente.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card service-card-featured"><div class="service-icon">⌂</div><span class="card-kicker">SIN SALIR DE CASA</span><h3>Recolección a domicilio</h3><p>Registra tus materiales y solicita que pasen por ellos. Después podrás consultar el estado de tu solicitud.</p><button class="text-link" data-go="recoleccion">Solicitar recolección <span>↗</span></button></article>
+        <article class="service-card"><div class="service-icon icon-sand">⌖</div><span class="card-kicker">ENCUENTRA UN CENTRO</span><h3>Ubicaciones</h3><p>Consulta el directorio de recicladoras, revisa qué materiales reciben y confirma sus datos antes de visitarlas.</p><button class="text-link" data-go="ubicaciones">Ver ubicaciones <span>↗</span></button></article>
+        <article class="service-card"><div class="service-icon icon-peach">✳</div><span class="card-kicker">APRENDE ALGO NUEVO</span><h3>Aprende a reciclar</h3><p>Resuelve dudas y descubre recomendaciones sencillas para separar y preparar tus residuos.</p><button class="text-link" data-go="aprende">Explorar información <span>↗</span></button></article>
+      </div>
+      <section class="impact-band"><div><span class="eyebrow eyebrow-light">UN CAMBIO QUE SE CONSTRUYE EN COMUNIDAD</span><h2>El primer paso es<br>separar correctamente.</h2></div><p>Antes de trasladar tus residuos, revisa qué materiales acepta el centro o servicio que elegiste. Así ayudas a que puedan aprovecharse mejor.</p><button class="btn btn-white" data-go="materiales">Conocer materiales <span>→</span></button></section>
+    </section>
+
+    <section id="section-materiales" class="page-section">
+      <div class="page-heading"><div><span class="eyebrow">CATÁLOGO</span><h1>Materiales reciclables</h1><p>Conoce los materiales que puedes separar y cómo prepararlos.</p></div></div>
+      <div id="materialsGrid" class="materials-grid"></div>
+      <div class="admin-only panel compact-panel"><h3>Agregar material al catálogo</h3><form id="materialForm" class="form-grid"><label class="field">Nombre<input name="nombre" maxlength="80" required></label><label class="field">Descripción<input name="descripcion" maxlength="255"></label><label class="field full-field">Instrucciones<textarea name="instrucciones" maxlength="255" rows="2"></textarea></label><div class="full-field"><button class="btn btn-primary" type="submit">Guardar material</button></div></form></div>
+    </section>
+
+    <section id="section-recoleccion" class="page-section">
+      <div class="page-heading"><div><span class="eyebrow">RECOLECCIÓN A DOMICILIO</span><h1>Tu reciclaje, a un paso.</h1><p>Registra una solicitud y consulta su avance en tu calendario.</p></div></div>
+      <div class="collection-layout">
+        <div class="panel form-panel"><div class="panel-heading"><div><span class="eyebrow">NUEVA SOLICITUD</span><h2>Solicitar recolección</h2></div><span class="panel-icon">↗</span></div>
+          <form id="requestForm" class="form-grid">
+            <label class="field full-field">Material<select name="material_id" id="requestMaterial" required><option value="">Selecciona un material</option></select></label>
+            <label class="field">Cantidad aproximada (kg)<input type="number" name="cantidad" min="0.1" step="0.1" placeholder="Ej. 5" required></label>
+            <label class="field">Colonia<input name="colonia" maxlength="100" placeholder="Tu colonia" required></label>
+            <label class="field full-field">Dirección completa<input name="direccion" maxlength="200" placeholder="Calle, número y referencias" required></label>
+            <label class="field full-field">Observaciones <span class="optional">(opcional)</span><textarea name="observaciones" rows="3" maxlength="255" placeholder="Detalles para localizar tus materiales..."></textarea></label>
+            <div class="full-field"><button class="btn btn-primary btn-wide" type="submit">Enviar solicitud <span>→</span></button><p class="form-hint">La solicitud quedará pendiente hasta que el administrador programe una fecha.</p></div>
+          </form>
+        </div>
+        <div class="panel calendar-panel"><div class="panel-heading calendar-heading"><div><span class="eyebrow">TU AGENDA</span><h2>Seguimiento</h2></div><div class="calendar-controls"><button id="prevMonth" class="calendar-arrow" aria-label="Mes anterior">‹</button><button id="nextMonth" class="calendar-arrow" aria-label="Mes siguiente">›</button></div></div>
+          <div class="calendar-month-row"><strong id="calendarMonth"></strong><span class="calendar-caption">Tus fechas programadas</span></div>
+          <div class="calendar-weekdays"><span>DOM</span><span>LUN</span><span>MAR</span><span>MIÉ</span><span>JUE</span><span>VIE</span><span>SÁB</span></div>
+          <div id="calendarDays" class="calendar-days"></div>
+          <div class="calendar-legend"><span><i class="legend-dot dot-scheduled"></i>Programada</span><span><i class="legend-dot dot-pending"></i>Pendiente</span><span><i class="legend-dot dot-done"></i>Recolectada</span></div>
+          <div id="calendarDetails" class="calendar-details"><span class="detail-empty">Selecciona un día para consultar tus solicitudes.</span></div>
+        </div>
+      </div>
+      <div class="panel requests-panel"><div class="panel-heading"><div><span class="eyebrow">HISTORIAL</span><h2>Mis solicitudes</h2></div><button class="btn btn-outline btn-small" id="refreshRequests">Actualizar</button></div><div id="myRequests" class="request-list"></div></div>
+    </section>
+
+    <section id="section-ubicaciones" class="page-section">
+      <div class="page-heading heading-with-search"><div><span class="eyebrow">DIRECTORIO LOCAL</span><h1>Recicla cerca de ti.</h1><p>Encuentra centros de reciclaje en Tijuana y revisa los materiales que reciben.</p></div><label class="search-box"><span>⌕</span><input type="search" id="centerSearch" placeholder="Buscar por centro, colonia o material..."></label></div>
+      <div class="notice-box"><span>i</span><p>Los datos del directorio deben confirmarse directamente con cada establecimiento antes de acudir. Los horarios y materiales aceptados pueden cambiar.</p></div>
+      <div id="centersGrid" class="centers-grid"></div>
+      <div class="admin-only panel compact-panel"><h3>Agregar una recicladora</h3><form id="centerForm" class="form-grid"><label class="field">Nombre<input name="nombre" required maxlength="120"></label><label class="field">Colonia<input name="colonia" required maxlength="100"></label><label class="field full-field">Dirección<input name="direccion" required maxlength="200"></label><label class="field">Teléfono<input name="telefono" maxlength="30"></label><label class="field">Horario<input name="horario" maxlength="150"></label><label class="field full-field">Descripción<textarea name="descripcion" rows="2"></textarea></label><label class="field full-field">Materiales que recibe<select name="materiales" id="centerMaterials" multiple></select><small>Puedes seleccionar varios materiales con Ctrl (Windows).</small></label><div class="full-field"><button class="btn btn-primary" type="submit">Guardar recicladora</button></div></form></div>
+    </section>
+
+    <section id="section-aprende" class="page-section">
+      <div class="page-heading"><div><span class="eyebrow">INFORMACIÓN Y CONSEJOS</span><h1>Aprende a reciclar.</h1><p>Pequeños hábitos que ayudan a aprovechar mejor los materiales.</p></div></div>
+      <div class="learn-feature"><div class="learn-feature-copy"><span class="eyebrow eyebrow-light">ANTES DE RECICLAR</span><h2>Separar es el primer paso.</h2><p>Procura vaciar, limpiar y secar los envases cuando el material lo requiera. Mantén separados los residuos y revisa las indicaciones del centro que los recibirá.</p><button class="btn btn-white" data-go="materiales">Consultar materiales</button></div><img src="https://images.unsplash.com/photo-1604187351574-c75ca79f5807?auto=format&fit=crop&w=1000&q=85" alt="Contenedores para separar residuos"></div>
+      <div class="learn-columns"><article class="learn-tip"><span class="tip-number">01</span><h3>Vacía y limpia</h3><p>Retira restos de alimentos y líquidos de los envases. No es necesario desperdiciar grandes cantidades de agua.</p></article><article class="learn-tip"><span class="tip-number">02</span><h3>Mantén seco el papel</h3><p>El papel y cartón mojados o con grasa pueden perder posibilidades de aprovechamiento.</p></article><article class="learn-tip"><span class="tip-number">03</span><h3>Confirma antes de ir</h3><p>Cada establecimiento decide qué materiales recibe. Comunícate antes de trasladar tus residuos.</p></article></div>
+      <div class="faq-section"><div class="section-title"><span class="eyebrow">RESOLVEMOS TUS DUDAS</span><h2>Preguntas frecuentes</h2></div><div id="faqList" class="faq-list"></div>
+        <div class="admin-only panel compact-panel"><h3>Agregar pregunta frecuente</h3><form id="faqForm" class="form-grid"><label class="field full-field">Pregunta<input name="pregunta" maxlength="255" required></label><label class="field">Categoría<input name="categoria" maxlength="80"></label><label class="field full-field">Respuesta<textarea name="respuesta" rows="3" required></textarea></label><div class="full-field"><button class="btn btn-primary" type="submit">Publicar pregunta</button></div></form></div>
+      </div>
+    </section>
+
+    <section id="section-administracion" class="page-section admin-only">
+      <div class="page-heading"><div><span class="eyebrow">PANEL DE CONTROL</span><h1>Administración</h1><p>Gestiona solicitudes, materiales, usuarios y documentos del sistema.</p></div></div>
+      <div id="statsGrid" class="stats-grid"></div>
+      <div class="admin-columns"><div class="panel"><div class="panel-heading"><div><span class="eyebrow">AGENDA GENERAL</span><h2>Solicitudes de recolección</h2></div><button class="btn btn-outline btn-small" id="refreshAdmin">Actualizar</button></div><div class="table-wrap"><table><thead><tr><th>Ciudadano</th><th>Material</th><th>Fecha</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="adminRequests"></tbody></table></div></div>
+      <div class="panel"><div class="panel-heading"><div><span class="eyebrow">CUENTAS</span><h2>Usuarios registrados</h2></div></div><label class="search-box search-box-full"><span>⌕</span><input type="search" id="userSearch" placeholder="Buscar usuario..."></label><div id="usersList" class="simple-list"></div></div></div>
+      <div class="admin-columns admin-lower"><div class="panel"><div class="panel-heading"><div><span class="eyebrow">DOCUMENTOS</span><h2>Archivos del sistema</h2></div></div><form id="pdfForm" class="upload-form"><label class="field">Subir PDF<input type="file" name="archivo" accept="application/pdf" required></label><label class="field">Nombre del documento<input name="nombre" maxlength="150" placeholder="Ej. Guía de reciclaje"></label><button class="btn btn-primary" type="submit">Guardar PDF</button></form><form id="excelForm" class="upload-form"><label class="field">Importar materiales desde Excel (.xlsx)<input type="file" name="archivo" accept=".xlsx" required></label><button class="btn btn-outline" type="submit">Importar Excel</button></form><button class="btn btn-dark btn-wide" id="exportExcel">Descargar Excel de materiales</button><div id="filesList" class="simple-list"></div></div>
+      <div class="panel"><div class="panel-heading"><div><span class="eyebrow">CONSULTA SQL</span><h2>Materiales más solicitados</h2></div></div><div id="popularMaterials" class="popular-list"></div><div class="subquery-box"><strong>Consulta sobre el promedio</strong><div id="aboveAverage"></div></div></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="/"><span class="brand-icon">♻</span><span><strong>eco<span>tijuana</span></strong><small>RECICLA · REUTILIZA · TRANSFORMA</small></span></a><p>Una iniciativa digital para acercar el reciclaje a la comunidad de Tijuana.</p><span>© 2026 Eco Tijuana · Proyecto académico</span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="statusModal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="closeModal">×</button><span class="eyebrow">ACTUALIZAR SOLICITUD</span><h2 id="modalTitle">Solicitud</h2><form id="statusForm"><input type="hidden" name="id"><label class="field">Estado<select name="estado"><option>Pendiente</option><option>Programada</option><option>Recolectada</option><option>Cancelada</option></select></label><label class="field">Fecha programada<input type="date" name="fecha_programada"></label><label class="field">Comentario<textarea name="comentario" rows="2"></textarea></label><button class="btn btn-primary btn-wide" type="submit">Guardar cambios</button></form></div></div>
+  <script src="/navegacion.js"></script>
+</body>
+</html>
